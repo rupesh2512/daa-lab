@@ -15,13 +15,13 @@ class SYMBOL {
 
 public class HuffmanCoding {
     public static SYMBOL buildHuffmanTree(char[] chars, int[] freq) {
-        // Min-priority queue (ordered by frequency)
+        
         PriorityQueue<SYMBOL> pq = new PriorityQueue<>(Comparator.comparingInt(a -> a.frequency));
-        // Create leaf nodes and add to PQ
+        
         for (int i = 0; i < chars.length; i++) {
             pq.add(new SYMBOL(chars[i], freq[i]));
         }
-        // Build the tree
+        
         while (pq.size() > 1) {
             SYMBOL left = pq.poll();
             SYMBOL right = pq.poll();
@@ -32,10 +32,8 @@ public class HuffmanCoding {
         }
         return pq.poll(); // root
     }
-    // Print Huffman Codes (DFS traversal)
     public static void printCodes(SYMBOL root, String code) {
         if (root == null) return;
-        // Leaf node
         if (root.left == null && root.right == null) {
             System.out.println(root.alphabet + ": " + code);
             return;
